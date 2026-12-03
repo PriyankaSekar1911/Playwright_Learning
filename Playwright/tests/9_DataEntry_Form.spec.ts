@@ -53,6 +53,114 @@ test('Gender Radio Button validation',async({page})=>{
   await expect(male).not.toBeChecked()
 })
 
+test("Checkbox Validation",async({page})=>
+{
+
+  //sunday checkbox
+  const Sun=page.getByRole('checkbox',{name:'Sun'})
+  await Sun.check()
+  await expect(Sun).toBeChecked()
+
+  const allDays=['Mon','Tue','Wed','Thu','Fri','Sat','Sun']
+  for(const Days of allDays){   
+    const CheckBox=page.getByLabel(Days)
+    await CheckBox.check()
+    await expect(CheckBox).toBeChecked()
+
+  }
+
+   /* const Check=allDays.map((day)=>
+   return page.getbylable(day) )
+
+   for (const Checkbox for allDays){
+    await CheckBox.check()
+    await expect(CheckBox).toBeChecked()
+   }
+ */
+//uncheck Fri,Sat,Sun
+   for (const dayy of ['Fri','Sat','Sun']){
+    const Fewbox= page.getByLabel(dayy)
+    await Fewbox.uncheck()
+    await expect(Fewbox).not.toBeChecked()
+   }
+   //Toggle Box
+   for (const day of allDays){
+    const toggleBox=page.getByLabel(day)
+    if(await toggleBox.isChecked()){
+      await toggleBox.uncheck()
+      await expect(toggleBox).not.toBeChecked
+    }
+    else{
+      await toggleBox.check()
+      await expect(toggleBox).toBeChecked()
+    }
+   }
+
+   //Select checkboxes using index (1,3,6 → Tue, Thu, Sun)	
+   const CheckBox = page.locator("input[type='checkbox']");
+   const index=[1,3,6]
+   for(const i of index){
+    await CheckBox.nth(i).check()
+    await expect(CheckBox.nth(i)).toBeChecked()
+   }
+
+   const Fri=page.getByLabel('Fri')
+   await Fri.check()
+   await expect(Fri).toBeChecked()
 })
+//Submit button validation
+test("Submit button validation",async({page})=>{
+  const submitButton=page.getByRole('button',{name:'Submit'}).first()
+  await expect(submitButton).toBeVisible()
+  await submitButton.click()
+  await expect(submitButton).toBeEnabled()
+})
+
+test('Empty form submission should show Error',async({page})=>{
+  const FullName= page.getByLabel('Full name')
+  const Email=page.getByLabel('Email')
+  const phone=page.getByLabel('Phone')
+  const Address=page.getByLabel('Address')
+  const submitButton=page.getByRole('button',{name:'Submit'}).first()
+  const errorMsg=page.locator('#formErrors')
+
+  await FullName.fill('')
+  await Email.fill('')
+  await phone.fill('')
+  await Address.fill('')
+  
+  await submitButton.click()
+
+  await expect(errorMsg).toBeVisible()
+  await expect(errorMsg).toContainText('Please fix the following:')
+})
+
+test('Invalid email error verification',async({page})=>
+{
+  const Email=page.getByLabel('Email')
+  await Email.fill('abc.com')
+
+  const submitButton=page.getByRole('button',{name:'Submit'}).first()
+  await submitButton.click()
+
+  const emailError=page.locator('#formErrors')
+  await expect(emailError).toContainText('Please enter a valid email address.')
+})
+
+test('Full name max length verifaction',async({page})=>{
+   const FullName= page.getByLabel('Full name')
+
+   await FullName.fill('ABCDEFGHIJ1234567')
+   await expect(FullName).toHaveValue('ABCDEFGHIJ12345')
+   await  expect(FullName).toHaveValue(/.{15}/)
+})
+
+test ('Error validation trying Alphabets in phone field',async({page})=>{
+  const phone=page.getByLabel('Phone')
+  await phone.fill('98765abced54545')
+  await expect(phone).toHaveValue(/^[^A-Za-z]*$/)
+})
+})
+//^ start from [^A-Za-z]- not alphabets  * means zero ocurence of alpha, $ end of the string, ^ is starting
 
 
