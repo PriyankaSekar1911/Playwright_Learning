@@ -19,3 +19,11 @@ test('Date picker in Range',async({page})=>{
   await expect(startDate).toHaveValue('2026-12-26')
   await expect(endDate).toHaveValue('2026-12-31')
 })
+
+/* 
+OUTPUT:
+
+Start Date:  2026-12-26
+End Date:  2026-12-31
+
+*/
