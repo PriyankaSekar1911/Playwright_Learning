@@ -88,5 +88,6 @@ test.describe('Dummy Flight Booking',()=>{
     await placeOrderButton.click();
 
      await expect(page).toHaveTitle("Payment Page");
+     
 })
 })
