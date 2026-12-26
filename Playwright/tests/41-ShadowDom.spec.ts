@@ -15,7 +15,7 @@ test('Shadom dom',async({page})=>{
   const CheckBox= shadowHost.locator("input[type='checkbox']")
   const fileUpload= shadowHost.locator("input[type='file']")
   const YoutubeLink= page.getByRole('link',{name:'Youtube'})
-  const BlogLink=page.getByRole('link',{name:'Blog'})
+  const BlogLink=shadowHost.getByRole('link',{name:'Blog'})
 
   await textBox.fill('Welcome')
   await expect(textBox).toHaveValue('Welcome')
