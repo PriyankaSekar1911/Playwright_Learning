@@ -27,7 +27,6 @@ for (const [email, password, validity] of loginTestData) {
                 await expect(logoutLink).toBeVisible({ timeout: 5000 });
 
             } else {
-                // Assert error message is visible
                 const errorMessage = page.locator('.validation-summary-errors');
                 await expect(errorMessage).toBeVisible({ timeout: 5000 });
 
