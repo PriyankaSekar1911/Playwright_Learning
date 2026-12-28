@@ -1,6 +1,6 @@
 import {test, expect} from '@playwright/test'
 
-const searchItems:string[]=['laptop', 'Gift card', 'smartphone'];
+const searchItems:string[]=['laptop', 'Gift card', 'smartphone','monitor'];
 /* for (const item of searchItems){
   {
 test(`search test for ${item}`,async ({ page }) => {
