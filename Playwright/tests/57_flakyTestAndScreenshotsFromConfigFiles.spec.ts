@@ -14,3 +14,4 @@ test.describe('Unstable Feature Group',()=>{
         await expect(page.locator('#nameofuser')).toContainText('Welcome pavanol');
   })
 })
+//npx playwright test tests/57_flakyTestAndScreenshotsFromConfigFiles.spec.ts --headed --trace on
