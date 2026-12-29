@@ -24,7 +24,18 @@ export default defineConfig({
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
   //reporter: 'html',
 
-reporter:[['html', {open:'always',outputFolder :'my-reports'}]],
+//reporter:[['html', {open:'always',outputFolder :'my-reports'}]],
+
+reporter: [
+    //['list'],                           // Detailed console output
+    //['line'],                           // One-line progress output
+    //['dot'],                            // Minimal console output
+    ['html', { open: 'always', outputFolder: 'my-reports' }],        // HTML Report
+    //['json', { outputFile: 'my-reports/results.json' }], // JSON Report
+    //['junit', { outputFile: 'my-reports/results.xml' }]  // JUnit XML Report
+    //['./tests/58_CustomReports.ts', { customOption: 'some value' }], // Custom reporter
+    ['allure-playwright', { outputFolder: 'allure-results' }]  // Allure Report
+  ],
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('')`. */
